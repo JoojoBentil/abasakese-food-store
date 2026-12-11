@@ -1,0 +1,141 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
+  relationMode = "foreignKeys"
+}
+
+enum FulfilmentMethod {
+  HOME_DELIVERY
+  STORE_PICKUP
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  READY_FOR_PICKUP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(191)
+  passwordHash String   @db.VarChar(255)
+  role         String   @default("ADMIN") @db.VarChar(40)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admins")
+}
+
+model Category {
+  id           Int       @id @default(autoincrement())
+  name         String    @unique @db.VarChar(120)
+  slug         String    @unique @db.VarChar(140)
+  description  String?   @db.Text
+  imageUrl     String?   @db.VarChar(500)
+  displayOrder Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  products     Product[]
+
+  @@index([displayOrder])
+  @@map("categories")
+}
+
+model Product {
+  id                Int         @id @default(autoincrement())
+  name              String      @db.VarChar(180)
+  slug              String      @unique @db.VarChar(200)
+  shortDescription  String      @db.VarChar(320)
+  description       String      @db.Text
+  price             Decimal     @db.Decimal(10, 2)
+  compareAtPrice    Decimal?    @db.Decimal(10, 2)
+  unit              String      @default("1 pack") @db.VarChar(60)
+  imageUrl          String      @db.VarChar(500)
+  stock             Int         @default(0)
+  lowStockThreshold Int         @default(5)
+  isFeatured        Boolean     @default(false)
+  isBestSeller      Boolean     @default(false)
+  isSpecialOffer    Boolean     @default(false)
+  isActive          Boolean     @default(true)
+  categoryId        Int
+  category          Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  orderItems        OrderItem[]
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([categoryId])
+  @@index([isFeatured])
+  @@index([isBestSeller])
+  @@index([isSpecialOffer])
+  @@index([isActive])
+  @@index([price])
+  @@index([createdAt])
+  @@map("products")
+}
+
+model Order {
+  id               Int              @id @default(autoincrement())
+  orderNumber      String           @unique @db.VarChar(40)
+  customerName     String           @db.VarChar(160)
+  customerPhone    String           @db.VarChar(40)
+  deliveryAddress  String           @db.VarChar(400)
+  city             String           @db.VarChar(120)
+  deliveryNotes    String?          @db.Text
+  fulfilmentMethod FulfilmentMethod @default(HOME_DELIVERY)
+  subtotal         Decimal          @db.Decimal(10, 2)
+  deliveryFee      Decimal          @default(0.00) @db.Decimal(10, 2)
+  totalAmount      Decimal          @db.Decimal(10, 2)
+  status           OrderStatus      @default(PENDING)
+  whatsappMessage  String?          @db.Text
+  items            OrderItem[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([customerPhone])
+  @@map("orders")
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   Int?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName String   @db.VarChar(180)
+  unitPrice   Decimal  @db.Decimal(10, 2)
+  quantity    Int
+  subtotal    Decimal  @db.Decimal(10, 2)
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model StoreSettings {
+  id                    Int      @id @default(1)
+  storeName             String   @default("ABASAKESE FOOD STORE") @db.VarChar(160)
+  tagline               String   @default("Quality Food Products, Delivered to Your Doorstep.") @db.VarChar(255)
+  whatsappNumber        String   @default("") @db.VarChar(32)
+  phoneNumber           String   @default("+233 00 000 0000") @db.VarChar(40)
+  email                 String   @default("orders@abasakesefoodstore.com") @db.VarChar(191)
+  address               String   @default("Accra, Ghana") @db.VarChar(300)
+  deliveryInfo          String   @default("Same-day delivery available within Accra & Kumasi for orders placed before 4:00 PM. Store pickup is free and ready within 30 minutes.") @db.Text
+  deliveryFee           Decimal  @default(25.00) @db.Decimal(10, 2)
+  freeDeliveryThreshold Decimal? @db.Decimal(10, 2)
+  openingHours          String   @default("Mon - Sat: 7:30 AM - 7:30 PM | Sun: 1:00 PM - 6:00 PM") @db.VarChar(255)
+  updatedAt             DateTime @updatedAt
+
+  @@map("store_settings")
+}

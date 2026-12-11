@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-green: #166534;
+  --color-brand-green-dark: #14532d;
+  --color-brand-orange: #ea580c;
+  --color-brand-bg: #f9fafb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f9fafb;
+    color: #1f2937;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #0b1116;
+    color: #f3f4f6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Automatic clean dark-mode surface & text adaptation across storefront & admin */
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #131c24;
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-stone-50,
+html.dark .bg-\[\#fafaf7\],
+html.dark .bg-\[\#f9fafb\] {
+  background-color: #0f171f;
+}
+
+html.dark .bg-gray-100,
+html.dark .bg-stone-100 {
+  background-color: #1c2733;
+}
+
+html.dark .border-gray-200,
+html.dark .border-gray-100,
+html.dark .border-stone-200,
+html.dark .border-stone-100,
+html.dark .border-stone-300,
+html.dark .border-gray-300 {
+  border-color: #253342;
+}
+
+html.dark .divide-stone-100 > :not(:last-child),
+html.dark .divide-gray-100 > :not(:last-child) {
+  border-color: #22303e;
+}
+
+html.dark .text-gray-900,
+html.dark .text-stone-900,
+html.dark .text-emerald-950 {
+  color: #f3f4f6;
+}
+
+html.dark .text-gray-800,
+html.dark .text-stone-800,
+html.dark .text-gray-700,
+html.dark .text-stone-700 {
+  color: #d1d5db;
+}
+
+html.dark .text-gray-600,
+html.dark .text-stone-600,
+html.dark .text-gray-500,
+html.dark .text-stone-500 {
+  color: #9ca3af;
+}
+
+html.dark .text-green-800,
+html.dark .text-green-900,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900 {
+  color: #4ade80;
+}
+
+html.dark .text-green-700,
+html.dark .text-emerald-700 {
+  color: #34d399;
+}
+
+/* Keep white studio backdrop behind product packshots so labels & bottles stay crisp */
+html.dark .product-image-frame {
+  background-color: #ffffff;
+}
+
+/* Keep buttons with solid white backgrounds readable */
+html.dark .btn-light-surface {
+  background-color: #ffffff;
+  color: #14532d;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #0f171f;
+  color: #f3f4f6;
+  border-color: #2b3a4a;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6b7280;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
