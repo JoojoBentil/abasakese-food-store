@@ -131,7 +131,7 @@ model StoreSettings {
   phoneNumber           String   @default("+233 00 000 0000") @db.VarChar(40)
   email                 String   @default("orders@abasakesefoodstore.com") @db.VarChar(191)
   address               String   @default("Accra, Ghana") @db.VarChar(300)
-  deliveryInfo          String   @default("Same-day delivery available within Accra & Kumasi for orders placed before 4:00 PM. Store pickup is free and ready within 30 minutes.") @db.Text
+  deliveryInfo          String   @db.Text
   deliveryFee           Decimal  @default(25.00) @db.Decimal(10, 2)
   freeDeliveryThreshold Decimal? @db.Decimal(10, 2)
   openingHours          String   @default("Mon - Sat: 7:30 AM - 7:30 PM | Sun: 1:00 PM - 6:00 PM") @db.VarChar(255)
