@@ -10,6 +10,11 @@ export const metadata: Metadata = {
   },
   description:
     "Shop quality Ghanaian food products, cooking oils, perfumed rice, canned foods, beverages, and everyday groceries in Ghana Cedis (GH₵) with fast WhatsApp ordering.",
+  icons: {
+    icon: [{ url: "/images/logo.jpeg", type: "image/jpeg" }],
+    shortcut: ["/images/logo.jpeg"],
+    apple: [{ url: "/images/logo.jpeg", type: "image/jpeg" }],
+  },
 };
 
 const themeInitScript = `
